@@ -27,12 +27,13 @@ async function init() {
   $('fWa').textContent = 'واتساب: ' + S.whatsapp; $('fWa').href = 'https://wa.me/' + S.whatsapp;
   $('fMail').textContent = S.email; $('fMail').href = 'mailto:' + S.email; $('fMail').hidden = !S.email;
   $('fab').href = 'https://wa.me/' + S.whatsapp; $('fab').hidden = false;
-  $('servicesList').innerHTML = services.map((s, i) => `<article class="service"><span class="num">${String(i + 1).padStart(2, '0')}</span>${s.image ? `<img alt="${E(s.name)}" src="${E(s.image)}">` : ''}<h3>${E(s.name)}</h3><p>${E(s.desc)}</p>
+  $('servicesList').innerHTML = services.map((s, i) => `<article class="service" data-k="${svcKind(s.name)}"><span class="num">${String(i + 1).padStart(2, '0')}</span>${s.image ? `<img alt="${E(s.name)}" src="${E(s.image)}">` : ''}<h3>${E(s.name)}</h3><p>${E(s.desc)}</p>
     <a href="${s.link ? E(s.link) : wa(s.message || ('السلام عليكم، أريد الاستفسار عن ' + s.name))}" ${s.link ? '' : 'target="_blank" rel="noopener"'}>${s.link ? 'تصفح المتجر ←' : 'استفسر الآن ←'}</a></article>`).join('');
   // احذف من السلة ما لم يعد متوفراً
   cart = cart.filter(i => products.some(p => p.id === i.id && p.inStock)); persist();
   drawFilters(); drawProducts(); drawCart(); reveal('.service');
 }
+function svcKind(n) { n = String(n || ''); return /عمرة|حج|تأشير/.test(n) ? 'umrah' : /جامع|تعليم|قبول|دراس/.test(n) ? 'edu' : /صح|تأمين|طب/.test(n) ? 'health' : /نقل|مواصل/.test(n) ? 'bus' : /سفر|سياح|طيران|رحل/.test(n) ? 'travel' : /متجر|تسوق|store/i.test(n) ? 'store' : ''; }
 function drawFilters() {
   const cats = ['all', ...new Set(products.map(p => p.cat))];
   if (!cats.includes(filter)) filter = 'all';
