@@ -26,7 +26,10 @@ async function init() {
   $('fName').textContent = `${S.storeName} | ${S.storeNameEn}`; $('fCity').textContent = S.city;
   $('fWa').textContent = 'واتساب: ' + S.whatsapp; $('fWa').href = 'https://wa.me/' + S.whatsapp;
   $('fMail').textContent = S.email; $('fMail').href = 'mailto:' + S.email; $('fMail').hidden = !S.email;
-  $('fab').href = 'https://wa.me/' + S.whatsapp; $('fab').hidden = false;
+  $('fab').href = 'https://wa.me/' + S.whatsapp;
+  $('cWa').href = wa('السلام عليكم، أريد الاستفسار'); $('cWaT').textContent = '+' + S.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
+  $('cMail').hidden = !S.email; $('cMail').href = 'mailto:' + S.email; $('cMailT').textContent = S.email;
+  $('cCity').textContent = S.city; $('cMap').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(S.city); reveal('.cc'); $('fab').hidden = false;
   $('servicesList').innerHTML = services.map((s, i) => `<article class="service" data-k="${svcKind(s.name)}"><span class="num">${String(i + 1).padStart(2, '0')}</span>${s.image ? `<img alt="${E(s.name)}" src="${E(s.image)}">` : ''}<h3>${E(s.name)}</h3><p>${E(s.desc)}</p>
     <a href="${s.link ? E(s.link) : wa(s.message || ('السلام عليكم، أريد الاستفسار عن ' + s.name))}" ${s.link ? '' : 'target="_blank" rel="noopener"'}>${s.link ? 'تصفح المتجر ←' : 'استفسر الآن ←'}</a></article>`).join('');
   // احذف من السلة ما لم يعد متوفراً
