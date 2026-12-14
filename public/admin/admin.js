@@ -20,7 +20,8 @@ async function login() {
   try { token = (await api('POST', 'login', { password: $('pw').value })).token; sessionStorage.setItem('oula_t', token); await boot(); }
   catch (e) { $('lerr').textContent = e.message; }
 }
-$('lgo').onclick = login; $('pw').onkeydown = e => e.key === 'Enter' && login();
+$('login').onsubmit = e => { e.preventDefault(); login(); };
+$('eye').onclick = () => { const p = $('pw'); p.type = p.type === 'password' ? 'text' : 'password'; $('eye').textContent = p.type === 'password' ? 'إظهار' : 'إخفاء'; };
 function logoutUI() { token = ''; sessionStorage.removeItem('oula_t'); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; }
 $('logout').onclick = () => { api('POST', 'logout').catch(() => { }); logoutUI(); };
 async function boot() { D = await api('GET', 'data'); $('login').hidden = true; $('app').hidden = false; $('hname').textContent = 'لوحة تحكم ' + (D.settings.storeName || ''); render(); }
