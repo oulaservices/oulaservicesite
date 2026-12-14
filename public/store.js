@@ -55,7 +55,7 @@ $('products').onclick = e => {
     if (list(p.sizes).length && !size) return alert('اختر المقاس أولاً');
     const ex = cart.find(i => i.id === p.id && i.color === color && i.size === size);
     ex ? ex.qty++ : cart.push({ id: p.id, qty: 1, color, size, note: '' });
-    persist(); drawCart(); toggle(true);
+    done = null; persist(); drawCart(); toggle(true);
   }
 };
 $('lb').onclick = () => $('lb').classList.remove('on');
@@ -66,8 +66,8 @@ $('cartOpen').onclick = () => toggle(true); $('cartClose').onclick = $('ov').onc
 const total = () => cart.reduce((s, i) => { const p = products.find(x => x.id === i.id); const e = p && eff(p); return s + (e || 0) * i.qty; }, 0);
 function drawCart() {
   if (done) {
-    $('cartBody').innerHTML = `<div class="done"><div style="font-size:48px">✅</div><h3>تم استلام طلبك رقم #${done.id}</h3><p>لإتمام الطلب أرسل التفاصيل لنا عبر واتساب:</p>
-      <a class="btn" target="_blank" rel="noopener" href="${wa(orderText(done))}">إرسال الطلب عبر واتساب ↗</a></div>`;
+    $('cartBody').innerHTML = `<div class="done"><div style="font-size:48px">✅</div><h3>تم تجهيز طلبك${done.id ? ' رقم #' + done.id : ''}</h3><p>اضغط الزر ليُرسَل الطلب إلى واتساب ${E('+' + S.whatsapp)}. إن لم يفتح واتساب تلقائياً اضغط:</p>
+      <a class="btn" target="_blank" rel="noopener" href="${E(done.url)}">إرسال الطلب عبر واتساب ↗</a></div>`;
     $('cartFoot').innerHTML = ''; return;
   }
   if (!cart.length) { $('cartBody').innerHTML = '<div class="empty">السلة فارغة</div>'; $('cartFoot').innerHTML = ''; return; }
@@ -91,7 +91,7 @@ $('cartBody').onclick = e => {
 };
 $('cartBody').oninput = e => { if (e.target.matches('[data-note]')) { cart[+e.target.closest('.ci').dataset.n].note = e.target.value; persist(); } };
 function orderText(o) {
-  const L = [S.orderGreeting || 'السلام عليكم، أريد تأكيد الطلب التالي:', `رقم الطلب: #${o.id}`, ''];
+  const L = [S.orderGreeting || 'السلام عليكم، أريد تأكيد الطلب التالي:', o.id ? `رقم الطلب: #${o.id}` : ''];
   o.items.forEach((i, n) => L.push(`${n + 1}) ${i.name}${i.color ? ' - ' + i.color : ''}${i.size ? ' - ' + i.size : ''} × ${i.qty}` +
     (i.unitPrice != null ? ` = ${money(i.unitPrice * i.qty)}` : ' (السعر عند الاستفسار)') + (i.note ? `\n   ملاحظة: ${i.note}` : '')));
   L.push('', `الإجمالي: ${money(o.total)}${o.hasUnpriced ? ' (+ منتجات غير مسعّرة)' : ''}`, '',
@@ -105,12 +105,19 @@ $('cartFoot').onclick = async e => {
   if (!v('cName') || !v('cPhone')) return err.textContent = 'الاسم ورقم الجوال مطلوبان';
   e.target.disabled = true; err.textContent = '';
   localStorage.cName = v('cName'); localStorage.cPhone = v('cPhone'); localStorage.cCity = v('cCity'); localStorage.cAddr = v('cAddr');
+  const customer = { name: v('cName'), phone: v('cPhone'), city: v('cCity'), address: v('cAddr') }, note = v('cNote');
+  const w = window.open('', '_blank'); // يُفتح فوراً مع الضغطة حتى لا يحجبه المتصفح
+  let order, saved = false;
   try {
-    const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      customer: { name: v('cName'), phone: v('cPhone'), city: v('cCity'), address: v('cAddr') }, note: v('cNote'), items: cart }) });
-    const d = await r.json(); if (!r.ok) throw new Error(d.error);
-    done = d.order; cart = []; persist(); drawCart();
-    window.open(wa(orderText(done)), '_blank');
-  } catch (x) { err.textContent = x.message || 'تعذر إرسال الطلب'; e.target.disabled = false; }
+    const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customer, note, items: cart }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || 'تعذر الحفظ');
+    order = d.order; saved = true;
+  } catch (x) { // حتى لو تعذّر الحفظ على الخادم، يُرسل الطلب عبر واتساب
+    const items = cart.map(i => { const p = products.find(q => q.id === i.id); return { name: p.name, qty: i.qty, color: i.color, size: i.size, note: i.note, unitPrice: eff(p) }; });
+    order = { id: '', customer, note, items, total: total(), hasUnpriced: items.some(i => i.unitPrice == null) };
+  }
+  const url = wa(orderText(order));
+  done = { ...order, url, saved }; cart = []; persist(); drawCart();
+  if (w) w.location.href = url; else location.href = url;
 };
 persist(); init().then(()=>{ if (new URLSearchParams(location.search).has("cart")) toggle(true); });
