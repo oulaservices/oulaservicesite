@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/[...path].js": {
+    "api/index.js": {
       "includeFiles": "data/{products,services,settings}.json",
       "maxDuration": 30
     }
@@ -21,6 +21,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?p=:path*"
+    },
     {
       "source": "/product/:id",
       "destination": "/product.html"
