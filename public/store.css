@@ -4,7 +4,7 @@
   --paper:#f7f3e8;--card:#fffdf7;--line:#e6dfc8;--mute:#66797b;--danger:#a42121;
   --r:18px;--hh:64px;
   --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23c9a24f' stroke-opacity='.22' stroke-width='1'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E");
-  --display:"Reem Kufi","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+  --display:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
   --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -212,3 +212,8 @@ input:not([type=checkbox]),select,textarea{width:100%;border:1.5px solid var(--l
 @media(min-width:1500px){nav,.wrap,.heroin{max-width:1380px}.products{grid-template-columns:repeat(5,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 .hero h1,h2,.info h3{text-wrap:balance}
+
+/* خط IBM Plex Sans Arabic لكل الموقع */
+h1,h2,h3,.brand,.hero h1,.price,.tot,.kicker,.ribbon,.service .num,footer strong,.dh h3{font-family:var(--body);font-weight:700}
+h1,.hero h1{letter-spacing:0;line-height:1.25}
+.price{font-weight:700}.service h3,.info h3{font-weight:600}
