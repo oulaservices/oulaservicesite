@@ -21,7 +21,7 @@ async function init() {
   for (const id of ['logo', 'heroLogo']) if (S.logo) { $(id).src = S.logo; $(id).hidden = false; }
   $('heroEn').textContent = `${S.storeNameEn} · ${(S.city || '').split('،')[0]}`;
   $('ribbon').innerHTML = [...services.map(s => s.name), 'متجر ' + S.storeNameEn].map(t => '<span>' + E(t) + '</span>').join('').repeat(4);
-  $('h1').textContent = S.heroTitle1; $('h2').textContent = S.heroTitle2; $('heroText').textContent = S.heroText;
+  $('h1').textContent = String(S.heroTitle1 || '').replace(/[.。]+$/, ''); $('h2').textContent = String(S.heroTitle2 || '').replace(/[.。]+$/, ''); $('heroText').textContent = S.heroText;
   $('storeSub').textContent = S.storeSub; $('delivery').textContent = S.deliveryText; $('delivery').hidden = !S.deliveryText;
   $('fName').textContent = `${S.storeName} | ${S.storeNameEn}`; $('fCity').textContent = S.city;
   $('fWa').textContent = 'واتساب: ' + S.whatsapp; $('fWa').href = 'https://wa.me/' + S.whatsapp;
