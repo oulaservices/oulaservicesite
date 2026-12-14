@@ -1,28 +1,53 @@
 <!doctype html>
-<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الأولى للخدمات | OULA</title>
 <meta name="description" content="الأولى للخدمات — السفر والتعليم والخدمات العامة والتسوق. متجر ملابس عربية وإكسسوارات بالتوصيل لجميع الولايات التركية.">
-<meta name="theme-color" content="#07343d">
+<meta name="theme-color" content="#06323a">
 <meta property="og:title" content="الأولى للخدمات | OULA"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:image" content="/uploads/logo-19c0e68f.webp">
 <link rel="icon" href="/uploads/logo-19c0e68f.webp"><link rel="apple-touch-icon" href="/uploads/logo-19c0e68f.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/api/store" as="fetch" crossorigin="anonymous">
-<link rel="stylesheet" href="/store.css"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<link rel="stylesheet" href="/store.css">
+<script>document.documentElement.classList.add('js')</script></head><body>
 <header><nav>
   <a class="brand" href="#home"><img id="logo" alt="" hidden><span id="brandName"></span></a>
   <div class="navlinks"><a href="#home">الرئيسية</a><a href="#services">خدماتنا</a><a href="#store">المتجر</a><a href="#contact">تواصل معنا</a>
   <button class="cartbtn" id="cartOpen">🛒 السلة<b id="cartCount">0</b></button></div>
 </nav></header>
 <main>
-<section class="hero" id="home"><div class="heroin"><div>
-  <span class="gold" id="heroEn"></span><h1><span id="h1"></span><br><span class="gold" id="h2"></span></h1><p id="heroText"></p>
-  <a class="btn" href="#services">اكتشف خدماتنا</a> <a class="btn" href="#store">تصفح المتجر</a></div>
-  <img id="heroLogo" alt="" hidden></div></section>
-<section class="wrap" id="services"><h2>خدماتنا</h2><p class="sub">اختر الخدمة المناسبة وتواصل معنا مباشرة.</p><div class="services" id="servicesList"></div></section>
-<section class="wrap" id="store"><h2>متجر <span id="storeName"></span></h2><p class="sub" id="storeSub"></p>
-  <div class="delivery" id="delivery"></div><div class="tools"><input id="search" type="search" placeholder="🔍 ابحث عن منتج..." aria-label="بحث"><select id="sort" aria-label="ترتيب"><option value="">الترتيب الافتراضي</option><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option></select></div>
-  <div class="filters" id="filters"></div><div class="products" id="products"></div></section>
+<section class="hero" id="home">
+  <div class="heroin">
+    <div>
+      <span class="eyebrow" id="heroEn"></span>
+      <h1><span id="h1"></span><br><span id="h2"></span></h1>
+      <p id="heroText"></p>
+      <div class="cta"><a class="btn" href="#services">اكتشف خدماتنا</a><a class="btn ghost" href="#store">تصفح المتجر</a></div>
+      <ul class="chips"><li>✈️ سفر وسياحة</li><li>🎓 قبولات جامعية</li><li>🛍️ متجر الأولى</li><li>🚚 توصيل لكل الولايات</li></ul>
+    </div>
+    <div class="emblem"><div class="ring"></div><div class="ring r2"></div><span class="dot"></span><img id="heroLogo" alt="" hidden></div>
+  </div>
+  <div class="ribbon" aria-hidden="true"><div id="ribbon"></div></div>
+</section>
+
+<section class="wrap" id="services">
+  <div class="sechead"><div><div class="kicker">ما نقدّمه</div><h2>خدماتنا</h2></div><p class="sub">اختر الخدمة المناسبة وتواصل معنا مباشرة عبر واتساب.</p></div>
+  <div class="services" id="servicesList"></div>
+</section>
+
+<section class="wrap" id="store">
+  <div>
+    <div class="sechead"><div><div class="kicker">تسوّق</div><h2>متجر <span id="storeName"></span></h2></div><p class="sub" id="storeSub"></p></div>
+    <div class="delivery" id="delivery"></div>
+    <div class="storebar">
+      <div class="tools"><input id="search" type="search" placeholder="🔍 ابحث عن منتج..." aria-label="بحث"><select id="sort" aria-label="ترتيب"><option value="">الترتيب الافتراضي</option><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option></select></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
 </main>
-<footer id="contact"><strong id="fName"></strong><a class="adm" href="/admin/" rel="nofollow" aria-label="دخول الإدارة" title="">●</a><p id="fCity"></p><a id="fWa"></a><a id="fMail"></a></footer>
+<footer id="contact"><strong id="fName"></strong><a class="adm" href="/admin/" rel="nofollow" aria-label="دخول الإدارة">●</a><p id="fCity"></p><a id="fWa"></a><a id="fMail"></a></footer>
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer">
