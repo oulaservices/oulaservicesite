@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'OULA_Store_Final.html'), 'utf8');
-const up = path.join(root, 'uploads'); fs.mkdirSync(up, { recursive: true });
+const up = path.join(root, 'public', 'uploads'); fs.mkdirSync(up, { recursive: true });
 const extMap = { webp: 'webp', png: 'png', jpeg: 'jpg', jpg: 'jpg', gif: 'gif', 'svg+xml': 'svg' };
 const saved = new Map();
 function save(dataUri, name) {

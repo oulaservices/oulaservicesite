@@ -1,7 +1,9 @@
 node_modules/
+.vercel/
 data/auth.json
 data/orders.json
 data/*.tmp
 .claude/
 *.log
 OULA_Store_Final.html
+.env*
