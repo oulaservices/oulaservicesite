@@ -102,3 +102,6 @@ footer{background:linear-gradient(180deg,#07343d,#052a32);padding:36px 20px}foot
 :focus-visible{outline:3px solid #c5a15a;outline-offset:2px}
 @media(max-width:650px){.fab{width:52px;height:52px;bottom:14px}.tools input{min-width:0}.tools select{flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* إصلاح نسبة صور البطاقات (ملصقات 9:16) */
+.product>a img,.product>img{width:100%;height:auto!important;aspect-ratio:9/16!important;object-fit:contain;background:#f2f3f3}
+.sk{aspect-ratio:9/18}

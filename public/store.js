@@ -44,7 +44,7 @@ function drawProducts() {
     const e = eff(p), sale = e != null && e < p.price, cols = list(p.colors), szs = list(p.sizes);
     return `<article class="product ${p.inStock ? '' : 'out'}" data-id="${p.id}">
       ${!p.inStock ? '<span class="badge">نفدت الكمية</span>' : sale ? '<span class="badge sale">عرض</span>' : ''}
-      <a href="/product/${p.id}"><img loading="lazy" decoding="async" width="600" height="867" src="${E(p.image)}" alt="${E(p.name)}"></a>
+      <a href="/product/${p.id}"><img loading="lazy" decoding="async" src="${E(p.image)}" alt="${E(p.name)}"></a>
       <div class="info"><small>${E(p.cat)}</small><h3><a href="/product/${p.id}">${E(p.name)}</a></h3>${p.desc ? `<p>${E(p.desc)}</p>` : ''}${p.note ? `<p class="pnote">📌 ${E(p.note)}</p>` : ''}
       <p class="price">${e == null ? 'السعر عند الاستفسار' : sale ? `<span class="old">${money(p.price)}</span> ${money(e)}` : money(e)}</p>
       ${cols.length || szs.length ? `<div class="opts">${cols.length ? `<select data-o="color"><option value="">اللون</option>${cols.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}${szs.length ? `<select data-o="size"><option value="">المقاس</option>${szs.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}</div>` : ''}
