@@ -91,13 +91,24 @@ $('cartBody').onclick = e => {
 };
 $('cartBody').oninput = e => { if (e.target.matches('[data-note]')) { cart[+e.target.closest('.ci').dataset.n].note = e.target.value; persist(); } };
 function orderText(o) {
-  const L = [S.orderGreeting || 'السلام عليكم، أريد تأكيد الطلب التالي:', o.id ? `رقم الطلب: #${o.id}` : ''];
-  o.items.forEach((i, n) => L.push(`${n + 1}) ${i.name}${i.color ? ' - ' + i.color : ''}${i.size ? ' - ' + i.size : ''} × ${i.qty}` +
-    (i.unitPrice != null ? ` = ${money(i.unitPrice * i.qty)}` : ' (السعر عند الاستفسار)') + (i.note ? `\n   ملاحظة: ${i.note}` : '')));
-  L.push('', `الإجمالي: ${money(o.total)}${o.hasUnpriced ? ' (+ منتجات غير مسعّرة)' : ''}`, '',
-    `الاسم: ${o.customer.name}`, `الجوال: ${o.customer.phone}`);
-  if (o.customer.city) L.push('الولاية: ' + o.customer.city); if (o.customer.address) L.push('العنوان: ' + o.customer.address);
-  if (o.note) L.push('ملاحظات: ' + o.note); return L.join('\n');
+  const line = '━━━━━━━━━━━━━━', c = o.customer, L = [];
+  L.push(S.orderGreeting || 'السلام عليكم، أريد تأكيد الطلب التالي:', '');
+  L.push('🛍️ *طلب جديد' + (o.id ? ' #' + o.id : '') + '*', line, '');
+  o.items.forEach((i, n) => {
+    L.push(`*${n + 1}. ${i.name}*`);
+    const opts = [i.color && 'اللون: ' + i.color, i.size && 'المقاس: ' + i.size].filter(Boolean);
+    if (opts.length) L.push('   ' + opts.join(' | '));
+    L.push('   الكمية: ' + i.qty + (i.unitPrice != null ? ' × ' + money(i.unitPrice) + ' = *' + money(i.unitPrice * i.qty) + '*' : ' — السعر عند الاستفسار'));
+    if (i.note) L.push('   📝 ' + i.note);
+    L.push('');
+  });
+  L.push(line, '💰 *الإجمالي: ' + money(o.total) + '*' + (o.hasUnpriced ? ' (+ منتجات غير مسعّرة)' : ''), '');
+  L.push('👤 *بيانات الزبون*', 'الاسم: ' + c.name, 'الجوال: ' + c.phone);
+  if (c.city) L.push('الولاية: ' + c.city);
+  if (c.address) L.push('العنوان: ' + c.address);
+  if (o.note) L.push('', '📌 *ملاحظات على الطلب*', o.note);
+  L.push('', 'شكراً لكم 🌹');
+  return L.join('\n');
 }
 $('cartFoot').onclick = async e => {
   if (e.target.id !== 'send') return;
