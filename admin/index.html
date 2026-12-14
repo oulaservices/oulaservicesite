@@ -1,0 +1,46 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم | الأولى</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f0ea;color:#153e45;font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #c9d4d1;border-radius:8px;padding:8px 10px;background:#fff;color:#173d42}
+textarea{min-height:70px}label{display:block;font-size:13px;font-weight:bold;margin:10px 0 3px}
+.btn{background:#07535b;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:bold}.btn.sec{background:#fff;color:#15474b;border:1px solid #c7d3d0}
+.btn.dng{background:#fff;color:#a42121;border:1px solid #e3b4b4}.btn.sm{padding:4px 10px;font-size:13px}
+#login{max-width:340px;margin:12vh auto;background:#fff;border-radius:16px;padding:26px;box-shadow:0 6px 30px #0001}
+header{background:#07343d;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a{color:#edcd84}.tabs{display:flex;gap:4px;background:#fff;padding:8px 14px;border-bottom:1px solid #ddd;overflow:auto;position:sticky;top:0;z-index:4}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:8px;font-weight:bold;color:#15474b;white-space:nowrap}.tabs .on{background:#07535b;color:#fff}
+.tabs i{background:#c5a15a;color:#fff;border-radius:20px;font-style:normal;font-size:12px;padding:0 7px;margin-inline-start:4px}
+main{max-width:1100px;margin:auto;padding:18px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.bar .sp{flex:1}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid #e4e3d9}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row img{width:52px;height:64px;object-fit:contain;background:#f2f3f3;border-radius:6px}
+.row .nm{flex:1;min-width:160px}.row .nm b{display:block}.row .nm small{color:#687d7e}
+.row .num{width:92px}.row .num small{display:block;font-size:11px;color:#687d7e}
+.tg{display:flex;flex-direction:column;align-items:center;font-size:11px;color:#687d7e;gap:2px}.tg input{width:18px;height:18px}
+.hid{opacity:.55}.ar{display:flex;flex-direction:column}.ar button{border:0;background:none;padding:0 6px;line-height:1.1}
+.tag{display:inline-block;background:#f7efda;color:#7a5c1d;border-radius:6px;padding:0 8px;font-size:12px;margin-inline-end:4px}
+.ov{position:fixed;inset:0;background:#0007;z-index:20;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 10px}.ov.on{display:flex}
+.modal{background:#fff;border-radius:14px;padding:20px;width:min(640px,100%)}.modal h3{margin:0 0 6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.imgp{display:flex;gap:12px;align-items:center}.imgp img{width:90px;height:112px;object-fit:contain;background:#f2f3f3;border-radius:8px}
+.st{font-size:12px;border-radius:20px;padding:1px 10px;color:#fff}.st.new{background:#d97706}.st.confirmed{background:#0a7ea4}.st.delivered{background:#15803d}.st.cancelled{background:#888}
+.it{border-top:1px dashed #ddd;padding:6px 0;font-size:14px}.toast{position:fixed;bottom:20px;inset-inline-start:20px;background:#07343d;color:#fff;padding:10px 18px;border-radius:10px;z-index:50;display:none}
+.help{font-size:12px;color:#687d7e;margin:2px 0}.err{color:#a42121;font-size:13px}
+@media(max-width:600px){.g2{grid-template-columns:1fr}}
+</style><style>
+html{-webkit-text-size-adjust:100%}input:not([type=checkbox]),select,textarea{font-size:16px}
+.ov{padding:12px 8px}.modal{max-height:none}.btn,.tabs button{min-height:38px}
+@media(max-width:700px){
+ main{padding:10px}.card.row{align-items:flex-start}.row .nm{flex:1 1 calc(100% - 120px)}
+ .row .num{flex:1 1 40%;width:auto}.bar .btn{flex:1 1 auto;white-space:nowrap}.bar input,.bar select{flex:1;width:auto!important}
+ header{padding:8px 12px}.tabs{padding:6px 8px}.tabs button{padding:8px 12px}.modal{padding:14px}
+}
+</style></head><body>
+<div id="login"><h2 style="margin-top:0">🔐 لوحة التحكم</h2><label>كلمة المرور</label><input id="pw" type="password" autofocus>
+<div class="err" id="lerr"></div><button class="btn" id="lgo" style="width:100%;margin-top:12px">دخول</button></div>
+<div id="app" hidden>
+<header><strong id="hname">لوحة التحكم</strong><span><a href="/" target="_blank">عرض المتجر ↗</a> &nbsp; <button class="btn sec sm" id="logout">خروج</button></span></header>
+<div class="tabs" id="tabs"></div><main id="view"></main></div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<script src="/admin/admin.js"></script></body></html>

@@ -1,0 +1,117 @@
+const $ = id => document.getElementById(id);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let S = {}, services = [], products = [], filter = 'all', cart = [];
+try { cart = JSON.parse(localStorage.getItem('oula_cart') || '[]'); } catch { cart = []; }
+let done = null; // آخر طلب مرسل
+const eff = p => p.price == null ? null : (p.discount != null && p.discount < p.price ? p.discount : p.price);
+const money = n => (Math.round(n * 100) / 100).toLocaleString('en-US') + ' ' + (S.currency || '₺');
+const wa = text => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
+const list = s => String(s || '').split(/[,،]/).map(x => x.trim()).filter(Boolean);
+const persist = () => { localStorage.setItem('oula_cart', JSON.stringify(cart)); $('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0); };
+
+async function init() {
+  const d = await (await fetch('/api/store')).json();
+  S = d.settings; services = d.services; products = d.products;
+  document.title = `${S.storeName} | ${S.storeNameEn}`;
+  $('brandName').textContent = S.storeName; $('storeName').textContent = S.storeNameEn;
+  for (const id of ['logo', 'heroLogo']) if (S.logo) { $(id).src = S.logo; $(id).hidden = false; }
+  $('heroEn').textContent = `${S.storeNameEn} · ${(S.city || '').split('،')[0]}`;
+  $('h1').textContent = S.heroTitle1; $('h2').textContent = S.heroTitle2; $('heroText').textContent = S.heroText;
+  $('storeSub').textContent = S.storeSub; $('delivery').textContent = S.deliveryText; $('delivery').hidden = !S.deliveryText;
+  $('fName').textContent = `${S.storeName} | ${S.storeNameEn}`; $('fCity').textContent = S.city;
+  $('fWa').textContent = 'واتساب: ' + S.whatsapp; $('fWa').href = 'https://wa.me/' + S.whatsapp;
+  $('fMail').textContent = S.email; $('fMail').href = 'mailto:' + S.email; $('fMail').hidden = !S.email;
+  $('servicesList').innerHTML = services.map(s => `<article class="service">${s.image ? `<img alt="${E(s.name)}" src="${E(s.image)}">` : ''}<h3>${E(s.name)}</h3><p>${E(s.desc)}</p>
+    <a href="${s.link ? E(s.link) : wa(s.message || ('السلام عليكم، أريد الاستفسار عن ' + s.name))}" ${s.link ? '' : 'target="_blank" rel="noopener"'}>${s.link ? 'تصفح المتجر ←' : 'استفسر الآن ←'}</a></article>`).join('');
+  // احذف من السلة ما لم يعد متوفراً
+  cart = cart.filter(i => products.some(p => p.id === i.id && p.inStock)); persist();
+  drawFilters(); drawProducts(); drawCart();
+}
+function drawFilters() {
+  const cats = ['all', ...new Set(products.map(p => p.cat))];
+  if (!cats.includes(filter)) filter = 'all';
+  $('filters').innerHTML = cats.map(c => `<button data-f="${E(c)}" class="${c === filter ? 'active' : ''}">${c === 'all' ? 'الكل' : E(c)}</button>`).join('');
+}
+function drawProducts() {
+  const shown = products.filter(p => filter === 'all' || p.cat === filter);
+  $('products').innerHTML = shown.map(p => {
+    const e = eff(p), sale = e != null && e < p.price, cols = list(p.colors), szs = list(p.sizes);
+    return `<article class="product ${p.inStock ? '' : 'out'}" data-id="${p.id}">
+      ${!p.inStock ? '<span class="badge">نفدت الكمية</span>' : sale ? '<span class="badge sale">عرض</span>' : ''}
+      <img loading="lazy" src="${E(p.image)}" alt="${E(p.name)}" data-zoom>
+      <div class="info"><small>${E(p.cat)}</small><h3>${E(p.name)}</h3>${p.desc ? `<p>${E(p.desc)}</p>` : ''}${p.note ? `<p class="pnote">📌 ${E(p.note)}</p>` : ''}
+      <p class="price">${e == null ? 'السعر عند الاستفسار' : sale ? `<span class="old">${money(p.price)}</span> ${money(e)}` : money(e)}</p>
+      ${cols.length || szs.length ? `<div class="opts">${cols.length ? `<select data-o="color"><option value="">اللون</option>${cols.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}${szs.length ? `<select data-o="size"><option value="">المقاس</option>${szs.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}</div>` : ''}
+      <button class="order" data-add ${p.inStock ? '' : 'disabled'}>${p.inStock ? 'أضف إلى السلة +' : 'غير متوفر'}</button></div></article>`;
+  }).join('') || '<p>لا توجد منتجات في هذا التصنيف.</p>';
+}
+$('filters').onclick = e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; drawFilters(); drawProducts(); };
+$('products').onclick = e => {
+  const card = e.target.closest('.product'); if (!card) return;
+  const p = products.find(x => x.id === +card.dataset.id);
+  if (e.target.matches('[data-zoom]')) { $('lb').querySelector('img').src = p.image; $('lb').classList.add('on'); return; }
+  if (e.target.matches('[data-add]')) {
+    const color = card.querySelector('[data-o=color]')?.value || '', size = card.querySelector('[data-o=size]')?.value || '';
+    if (list(p.colors).length && !color) return alert('اختر اللون أولاً');
+    if (list(p.sizes).length && !size) return alert('اختر المقاس أولاً');
+    const ex = cart.find(i => i.id === p.id && i.color === color && i.size === size);
+    ex ? ex.qty++ : cart.push({ id: p.id, qty: 1, color, size, note: '' });
+    persist(); drawCart(); toggle(true);
+  }
+};
+$('lb').onclick = () => $('lb').classList.remove('on');
+
+function toggle(on) { $('drawer').classList.toggle('on', on); $('ov').classList.toggle('on', on); if (!on && done) { done = null; drawCart(); } }
+$('cartOpen').onclick = () => toggle(true); $('cartClose').onclick = $('ov').onclick = () => toggle(false);
+
+const total = () => cart.reduce((s, i) => { const p = products.find(x => x.id === i.id); const e = p && eff(p); return s + (e || 0) * i.qty; }, 0);
+function drawCart() {
+  if (done) {
+    $('cartBody').innerHTML = `<div class="done"><div style="font-size:48px">✅</div><h3>تم استلام طلبك رقم #${done.id}</h3><p>لإتمام الطلب أرسل التفاصيل لنا عبر واتساب:</p>
+      <a class="btn" target="_blank" rel="noopener" href="${wa(orderText(done))}">إرسال الطلب عبر واتساب ↗</a></div>`;
+    $('cartFoot').innerHTML = ''; return;
+  }
+  if (!cart.length) { $('cartBody').innerHTML = '<div class="empty">السلة فارغة</div>'; $('cartFoot').innerHTML = ''; return; }
+  $('cartBody').innerHTML = cart.map((i, n) => { const p = products.find(x => x.id === i.id), e = eff(p);
+    return `<div class="ci" data-n="${n}"><img src="${E(p.image)}" alt=""><div class="t"><b>${E(p.name)}</b>
+    <small>${[i.color, i.size].filter(Boolean).map(E).join(' · ')} ${e == null ? '· السعر عند الاستفسار' : '· ' + money(e)}</small>
+    <div class="qty"><button data-q="-1">−</button><span>${i.qty}</span><button data-q="1">+</button><button class="rm" data-rm style="margin-inline-start:auto;width:auto;border:0">حذف</button></div>
+    <textarea data-note placeholder="ملاحظات على هذا المنتج (لون، مقاس، تفصيل...)">${E(i.note)}</textarea></div></div>`; }).join('');
+  const unp = cart.some(i => eff(products.find(x => x.id === i.id)) == null);
+  $('cartFoot').innerHTML = `<div class="tot"><span>الإجمالي${unp ? ' (دون المنتجات غير المسعّرة)' : ''}</span><span>${money(total())}</span></div>
+    <label>الاسم *</label><input id="cName" value="${E(localStorage.cName || '')}"><label>رقم الجوال *</label><input id="cPhone" type="tel" dir="ltr" value="${E(localStorage.cPhone || '')}">
+    <label>الولاية / المدينة</label><input id="cCity" value="${E(localStorage.cCity || '')}"><label>العنوان</label><input id="cAddr" value="${E(localStorage.cAddr || '')}">
+    <label>ملاحظات على الطلب</label><textarea id="cNote" style="min-height:50px"></textarea><div class="err" id="cErr"></div>
+    <button class="btn" id="send" style="width:100%;margin-top:10px">إرسال الطلب</button>`;
+}
+$('cartBody').onclick = e => {
+  const row = e.target.closest('.ci'); if (!row) return; const i = cart[+row.dataset.n];
+  if (e.target.dataset.q) { i.qty = Math.min(999, Math.max(1, i.qty + +e.target.dataset.q)); }
+  else if (e.target.matches('[data-rm]')) cart.splice(+row.dataset.n, 1); else return;
+  persist(); drawCart();
+};
+$('cartBody').oninput = e => { if (e.target.matches('[data-note]')) { cart[+e.target.closest('.ci').dataset.n].note = e.target.value; persist(); } };
+function orderText(o) {
+  const L = [S.orderGreeting || 'السلام عليكم، أريد تأكيد الطلب التالي:', `رقم الطلب: #${o.id}`, ''];
+  o.items.forEach((i, n) => L.push(`${n + 1}) ${i.name}${i.color ? ' - ' + i.color : ''}${i.size ? ' - ' + i.size : ''} × ${i.qty}` +
+    (i.unitPrice != null ? ` = ${money(i.unitPrice * i.qty)}` : ' (السعر عند الاستفسار)') + (i.note ? `\n   ملاحظة: ${i.note}` : '')));
+  L.push('', `الإجمالي: ${money(o.total)}${o.hasUnpriced ? ' (+ منتجات غير مسعّرة)' : ''}`, '',
+    `الاسم: ${o.customer.name}`, `الجوال: ${o.customer.phone}`);
+  if (o.customer.city) L.push('الولاية: ' + o.customer.city); if (o.customer.address) L.push('العنوان: ' + o.customer.address);
+  if (o.note) L.push('ملاحظات: ' + o.note); return L.join('\n');
+}
+$('cartFoot').onclick = async e => {
+  if (e.target.id !== 'send') return;
+  const v = id => $(id).value.trim(), err = $('cErr');
+  if (!v('cName') || !v('cPhone')) return err.textContent = 'الاسم ورقم الجوال مطلوبان';
+  e.target.disabled = true; err.textContent = '';
+  localStorage.cName = v('cName'); localStorage.cPhone = v('cPhone'); localStorage.cCity = v('cCity'); localStorage.cAddr = v('cAddr');
+  try {
+    const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      customer: { name: v('cName'), phone: v('cPhone'), city: v('cCity'), address: v('cAddr') }, note: v('cNote'), items: cart }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error);
+    done = d.order; cart = []; persist(); drawCart();
+    window.open(wa(orderText(done)), '_blank');
+  } catch (x) { err.textContent = x.message || 'تعذر إرسال الطلب'; e.target.disabled = false; }
+};
+persist(); init();

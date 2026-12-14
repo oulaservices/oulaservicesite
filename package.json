@@ -1,0 +1,8 @@
+{
+  "name": "oula-store",
+  "version": "1.0.0",
+  "description": "متجر الأولى للخدمات — موقع طلبات مع لوحة تحكم",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "extract": "node scripts/extract.js" },
+  "engines": { "node": ">=18" }
+}
