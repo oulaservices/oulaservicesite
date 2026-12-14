@@ -80,7 +80,7 @@ h2 small{font-size:.45em;color:var(--gold);letter-spacing:.1em;margin-inline-sta
 .service{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 22px 24px;text-align:center;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;display:flex;flex-direction:column;align-items:center}
 .service::before{content:"";position:absolute;inset:0;background-image:var(--star);background-size:64px;opacity:0;transition:opacity .4s}
 .service:hover{transform:translateY(-8px);box-shadow:0 22px 50px #06323a1f;border-color:var(--gold)}
-.service:hover::before{opacity:.9}
+.service:hover::before{opacity:.38}
 .service>*{position:relative}
 .service .num{position:absolute;top:14px;inset-inline-start:18px;font-family:var(--display);font-size:15px;color:var(--gold);font-weight:700;letter-spacing:.08em}
 .service img{width:132px;height:132px;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
