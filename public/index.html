@@ -1,6 +1,12 @@
 <!doctype html>
 <html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الأولى للخدمات | OULA</title><link rel="stylesheet" href="/store.css"></head><body>
+<title>الأولى للخدمات | OULA</title>
+<meta name="description" content="الأولى للخدمات — السفر والتعليم والخدمات العامة والتسوق. متجر ملابس عربية وإكسسوارات بالتوصيل لجميع الولايات التركية.">
+<meta name="theme-color" content="#07343d">
+<meta property="og:title" content="الأولى للخدمات | OULA"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:image" content="/uploads/logo-19c0e68f.webp">
+<link rel="icon" href="/uploads/logo-19c0e68f.webp"><link rel="apple-touch-icon" href="/uploads/logo-19c0e68f.webp">
+<link rel="preload" href="/api/store" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="/store.css"></head><body>
 <header><nav>
   <a class="brand" href="#home"><img id="logo" alt="" hidden><span id="brandName"></span></a>
   <div class="navlinks"><a href="#home">الرئيسية</a><a href="#services">خدماتنا</a><a href="#store">المتجر</a><a href="#contact">تواصل معنا</a>
@@ -13,7 +19,8 @@
   <img id="heroLogo" alt="" hidden></div></section>
 <section class="wrap" id="services"><h2>خدماتنا</h2><p class="sub">اختر الخدمة المناسبة وتواصل معنا مباشرة.</p><div class="services" id="servicesList"></div></section>
 <section class="wrap" id="store"><h2>متجر <span id="storeName"></span></h2><p class="sub" id="storeSub"></p>
-  <div class="delivery" id="delivery"></div><div class="filters" id="filters"></div><div class="products" id="products"></div></section>
+  <div class="delivery" id="delivery"></div><div class="tools"><input id="search" type="search" placeholder="🔍 ابحث عن منتج..." aria-label="بحث"><select id="sort" aria-label="ترتيب"><option value="">الترتيب الافتراضي</option><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option></select></div>
+  <div class="filters" id="filters"></div><div class="products" id="products"></div></section>
 </main>
 <footer id="contact"><strong id="fName"></strong><p id="fCity"></p><a id="fWa"></a><a id="fMail"></a></footer>
 
@@ -23,5 +30,7 @@
   <div class="db" id="cartBody"></div>
   <div class="df" id="cartFoot"></div>
 </aside>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="واتساب" hidden>
+<svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.5S23 3 16 3zm0 22.9c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.3 1.1 1.1-4.2-.3-.4a10.3 10.3 0 1 1 9 5.1zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg></a>
 <div class="lb" id="lb"><img alt=""></div>
 <script src="/store.js"></script></body></html>

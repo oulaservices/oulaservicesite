@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let S = {}, services = [], products = [], filter = 'all', cart = [];
+let S = {}, services = [], products = [], filter = 'all', cart = [], query = '', sortBy = '';
 try { cart = JSON.parse(localStorage.getItem('oula_cart') || '[]'); } catch { cart = []; }
 let done = null; // آخر طلب مرسل
 const eff = p => p.price == null ? null : (p.discount != null && p.discount < p.price ? p.discount : p.price);
@@ -9,6 +9,8 @@ const wa = text => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}
 const list = s => String(s || '').split(/[,،]/).map(x => x.trim()).filter(Boolean);
 const persist = () => { localStorage.setItem('oula_cart', JSON.stringify(cart)); $('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0); };
 
+$('products').innerHTML = '<div class="sk"></div>'.repeat(8);
+$('products').innerHTML = '<div class="sk"></div>'.repeat(8);
 async function init() {
   const d = await (await fetch('/api/store')).json();
   S = d.settings; services = d.services; products = d.products;
@@ -21,6 +23,7 @@ async function init() {
   $('fName').textContent = `${S.storeName} | ${S.storeNameEn}`; $('fCity').textContent = S.city;
   $('fWa').textContent = 'واتساب: ' + S.whatsapp; $('fWa').href = 'https://wa.me/' + S.whatsapp;
   $('fMail').textContent = S.email; $('fMail').href = 'mailto:' + S.email; $('fMail').hidden = !S.email;
+  $('fab').href = 'https://wa.me/' + S.whatsapp; $('fab').hidden = false;
   $('servicesList').innerHTML = services.map(s => `<article class="service">${s.image ? `<img alt="${E(s.name)}" src="${E(s.image)}">` : ''}<h3>${E(s.name)}</h3><p>${E(s.desc)}</p>
     <a href="${s.link ? E(s.link) : wa(s.message || ('السلام عليكم، أريد الاستفسار عن ' + s.name))}" ${s.link ? '' : 'target="_blank" rel="noopener"'}>${s.link ? 'تصفح المتجر ←' : 'استفسر الآن ←'}</a></article>`).join('');
   // احذف من السلة ما لم يعد متوفراً
@@ -33,12 +36,15 @@ function drawFilters() {
   $('filters').innerHTML = cats.map(c => `<button data-f="${E(c)}" class="${c === filter ? 'active' : ''}">${c === 'all' ? 'الكل' : E(c)}</button>`).join('');
 }
 function drawProducts() {
-  const shown = products.filter(p => filter === 'all' || p.cat === filter);
+  const qn = query.trim().toLowerCase();
+  let shown = products.filter(p => (filter === 'all' || p.cat === filter) && (!qn || (p.name + ' ' + p.desc + ' ' + p.cat).toLowerCase().includes(qn)));
+  if (sortBy === 'new') shown = [...shown].sort((a, b) => b.id - a.id);
+  else if (sortBy) shown = [...shown].sort((a, b) => ((eff(a) ?? 1e12) - (eff(b) ?? 1e12)) * (sortBy === 'low' ? 1 : -1));
   $('products').innerHTML = shown.map(p => {
     const e = eff(p), sale = e != null && e < p.price, cols = list(p.colors), szs = list(p.sizes);
     return `<article class="product ${p.inStock ? '' : 'out'}" data-id="${p.id}">
       ${!p.inStock ? '<span class="badge">نفدت الكمية</span>' : sale ? '<span class="badge sale">عرض</span>' : ''}
-      <a href="/product/${p.id}"><img loading="lazy" src="${E(p.image)}" alt="${E(p.name)}"></a>
+      <a href="/product/${p.id}"><img loading="lazy" decoding="async" width="600" height="867" src="${E(p.image)}" alt="${E(p.name)}"></a>
       <div class="info"><small>${E(p.cat)}</small><h3><a href="/product/${p.id}">${E(p.name)}</a></h3>${p.desc ? `<p>${E(p.desc)}</p>` : ''}${p.note ? `<p class="pnote">📌 ${E(p.note)}</p>` : ''}
       <p class="price">${e == null ? 'السعر عند الاستفسار' : sale ? `<span class="old">${money(p.price)}</span> ${money(e)}` : money(e)}</p>
       ${cols.length || szs.length ? `<div class="opts">${cols.length ? `<select data-o="color"><option value="">اللون</option>${cols.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}${szs.length ? `<select data-o="size"><option value="">المقاس</option>${szs.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}</div>` : ''}
@@ -58,6 +64,8 @@ $('products').onclick = e => {
     done = null; persist(); drawCart(); toggle(true);
   }
 };
+$('search').oninput = e => { query = e.target.value; drawProducts(); };
+$('sort').onchange = e => { sortBy = e.target.value; drawProducts(); };
 $('lb').onclick = () => $('lb').classList.remove('on');
 
 function toggle(on) { $('drawer').classList.toggle('on', on); $('ov').classList.toggle('on', on); if (!on && done) { done = null; drawCart(); } }
