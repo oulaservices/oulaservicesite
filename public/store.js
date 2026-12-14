@@ -38,8 +38,8 @@ function drawProducts() {
     const e = eff(p), sale = e != null && e < p.price, cols = list(p.colors), szs = list(p.sizes);
     return `<article class="product ${p.inStock ? '' : 'out'}" data-id="${p.id}">
       ${!p.inStock ? '<span class="badge">نفدت الكمية</span>' : sale ? '<span class="badge sale">عرض</span>' : ''}
-      <img loading="lazy" src="${E(p.image)}" alt="${E(p.name)}" data-zoom>
-      <div class="info"><small>${E(p.cat)}</small><h3>${E(p.name)}</h3>${p.desc ? `<p>${E(p.desc)}</p>` : ''}${p.note ? `<p class="pnote">📌 ${E(p.note)}</p>` : ''}
+      <a href="/product/${p.id}"><img loading="lazy" src="${E(p.image)}" alt="${E(p.name)}"></a>
+      <div class="info"><small>${E(p.cat)}</small><h3><a href="/product/${p.id}">${E(p.name)}</a></h3>${p.desc ? `<p>${E(p.desc)}</p>` : ''}${p.note ? `<p class="pnote">📌 ${E(p.note)}</p>` : ''}
       <p class="price">${e == null ? 'السعر عند الاستفسار' : sale ? `<span class="old">${money(p.price)}</span> ${money(e)}` : money(e)}</p>
       ${cols.length || szs.length ? `<div class="opts">${cols.length ? `<select data-o="color"><option value="">اللون</option>${cols.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}${szs.length ? `<select data-o="size"><option value="">المقاس</option>${szs.map(c => `<option>${E(c)}</option>`).join('')}</select>` : ''}</div>` : ''}
       <button class="order" data-add ${p.inStock ? '' : 'disabled'}>${p.inStock ? 'أضف إلى السلة +' : 'غير متوفر'}</button></div></article>`;
@@ -49,7 +49,6 @@ $('filters').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 $('products').onclick = e => {
   const card = e.target.closest('.product'); if (!card) return;
   const p = products.find(x => x.id === +card.dataset.id);
-  if (e.target.matches('[data-zoom]')) { $('lb').querySelector('img').src = p.image; $('lb').classList.add('on'); return; }
   if (e.target.matches('[data-add]')) {
     const color = card.querySelector('[data-o=color]')?.value || '', size = card.querySelector('[data-o=size]')?.value || '';
     if (list(p.colors).length && !color) return alert('اختر اللون أولاً');
@@ -114,4 +113,4 @@ $('cartFoot').onclick = async e => {
     window.open(wa(orderText(done)), '_blank');
   } catch (x) { err.textContent = x.message || 'تعذر إرسال الطلب'; e.target.disabled = false; }
 };
-persist(); init();
+persist(); init().then(()=>{ if (new URLSearchParams(location.search).has("cart")) toggle(true); });

@@ -1,0 +1,25 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المنتج | الأولى للخدمات</title><link rel="stylesheet" href="/store.css">
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pg .pic{background:#fff;border:1px solid #e4e3d9;border-radius:16px;padding:12px}.pg .pic img{width:100%;max-height:78vh;object-fit:contain;display:block;cursor:zoom-in;background:#f2f3f3;border-radius:10px}
+.pg h1{margin:4px 0 8px;font-size:30px;line-height:1.3}.crumb{font-size:13px;color:#687d7e;margin-bottom:14px}.crumb a{color:#08717a}
+.pg .price{font-size:26px!important;margin:10px 0}.pg .desc{font-size:16px;color:#3d5a5e;margin:8px 0}.pg .pnote{font-size:14px!important;display:inline-block;margin:6px 0}
+.pg .opts{margin:12px 0}.pg .opts select{padding:10px;font-size:16px}.row2{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.pg .qty button{width:38px;height:38px;font-size:18px}.pg .qty span{min-width:28px;text-align:center;font-weight:bold}
+.pg textarea{width:100%;min-height:64px;border:1px solid #c9d4d1;border-radius:8px;padding:9px;font-size:16px}
+.pg .order{width:auto;flex:1;min-width:160px;padding:12px 18px;font-size:16px}.wa{background:#25d366}.sec{background:#fff;color:#15474b;border:1px solid #c7d3d0}
+.rel{margin-top:44px}.rel h2{font-size:22px}.msg{text-align:center;padding:80px 20px}
+.ok{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#07343d;color:#fff;padding:12px 20px;border-radius:12px;z-index:40;display:none;align-items:center;gap:14px}.ok a{color:#edcd84;font-weight:bold}
+@media(max-width:760px){.pg{grid-template-columns:1fr;gap:16px}.pg h1{font-size:24px}}
+</style></head><body>
+<header><nav>
+  <a class="brand" href="/"><img id="logo" alt="" hidden><span id="brandName"></span></a>
+  <div class="navlinks"><a href="/">الرئيسية</a><a href="/#store">المتجر</a>
+  <a class="cartbtn" href="/?cart=1">🛒 السلة<b id="cartCount">0</b></a></div>
+</nav></header>
+<main class="wrap" id="main"><div class="msg">جارٍ التحميل...</div></main>
+<footer id="contact"><strong id="fName"></strong><p id="fCity"></p><a id="fWa"></a><a id="fMail"></a></footer>
+<div class="lb" id="lb"><img alt=""></div><div class="ok" id="ok">تمت الإضافة إلى السلة ✓ <a href="/?cart=1">عرض السلة</a></div>
+<script src="/product.js"></script></body></html>

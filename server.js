@@ -10,6 +10,7 @@ http.createServer((req, res) => {
   if (url.pathname.startsWith('/api/')) return handler(req, res);
   let p = decodeURIComponent(url.pathname);
   if (p === '/admin') { res.writeHead(302, { Location: '/admin/' }); return res.end(); }
+  if (/^\/product\/\d+$/.test(p)) p = '/product.html';
   if (p.endsWith('/')) p += 'index.html';
   const full = path.join(PUB, p);
   if (!full.startsWith(PUB + path.sep)) { res.writeHead(403); return res.end(); }

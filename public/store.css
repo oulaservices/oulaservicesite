@@ -67,3 +67,4 @@ header{padding-top:env(safe-area-inset-top)}
 }
 @media(min-width:1400px){.wrap,nav,.heroin{max-width:1320px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.product>a{display:block}.product>a img{width:100%;aspect-ratio:9/13;object-fit:contain;background:#f2f3f3;display:block}.product.out>a img{opacity:.45}.info h3 a:hover{color:#08717a}
